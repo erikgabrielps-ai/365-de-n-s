@@ -1,12 +1,12 @@
 # 365 dias de nós
 
-Pequeno site estático para o presente de aniversário: página inicial, 37 páginas individuais (uma por envelope), página de regras, página final e gerador de QR Codes.
+Pequeno site estático para o presente de aniversário: página inicial, 10 páginas individuais (uma por conjunto de fotografias), página de regras, página final e gerador de QR Codes.
 
 ## 1. Ver o site no computador
 
 Abre `index.html` no navegador. A página inicial e as memórias funcionam localmente. Para gerar os QR Codes, usa a página depois de publicar o site, porque os códigos precisam do endereço público.
 
-## 2. Personalizar as 37 memórias
+## 2. Personalizar os 10 conjuntos
 
 Abre `memories.js`. Cada memória tem:
 - `title`: título que aparece na página;
@@ -15,21 +15,12 @@ Abre `memories.js`. Cada memória tem:
 - `question`: pergunta para ela;
 - `photoHint`: dica sobre as fotografias que estão fisicamente dentro deste envelope;
 - `nextClue`: charada/pista que indica qual é o próximo envelope a procurar;
-- `nextEnvelope`: identificação do envelope seguinte (por exemplo, "o envelope com o laço azul"). No envelope 37, pode indicar "Surpresa final";
+- `nextEnvelope`: identificação do envelope seguinte (por exemplo, "o envelope com o laço azul"). No conjunto 10, pode indicar "Surpresa final";
 - `image`: caminho da fotografia;
 - `musicTitle` e `musicUrl`: título e link da música;
 - `videoUrl`: link de vídeo ou endereço direto de ficheiro MP4;
 - `challenge`: texto de desafio;
 - `clue`: pista para outro envelope.
-
-A distribuição inicial é:
-- 01–20: memórias;
-- 21–28: desafios;
-- 29–32: músicas;
-- 33–36: vídeos;
-- 37: pista especial.
-
-Podes alterar o tipo de qualquer envelope mudando `type` para `memory`, `challenge`, `music`, `video` ou `clue`.
 
 **Novo nesta versão:** todos os QR Codes dos envelopes mostram duas secções adicionais: uma dica sobre as fotografias daquele envelope e uma pista para encontrar o seguinte. Edita `photoHint`, `nextClue` e `nextEnvelope` em cada objeto de `memories.js`. Os textos atuais são apenas exemplos/avisos para personalização — substitui-os pelas pistas reais antes de imprimir os QR Codes.
 
@@ -47,7 +38,7 @@ Para vídeos, podes usar um link partilhável de um serviço de alojamento. Se u
 
 Depois de publicar o site:
 1. Abre o endereço do site seguido de `?admin=1`.
-2. A página apresenta o QR Code inicial, os 37 QR Codes dos envelopes e o QR Code final.
+2. A página apresenta o QR Code inicial, os 10 QR Codes dos conjuntos.
 3. Clica em **Imprimir QR Codes**.
 4. Recorta e coloca cada código no envelope correspondente.
 

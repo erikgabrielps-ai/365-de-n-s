@@ -14,13 +14,13 @@
         <div class="hero-mark">♡</div>
         <span class="eyebrow">O NOSSO PRIMEIRO ANO</span>
         <h1>365 dias<br><em>de nós</em></h1>
-        <p class="lead">37 memórias. Uma história. Nós dois.</p>
+        <p class="lead">10 conjuntos. Uma história. Nós dois.</p>
         <div class="heart-line">— ♥ —</div>
         <p class="note">${esc(window.INTRO_MESSAGE)}</p>
         <div class="btn-row">
           <a class="btn" href="?regras=1">Começar a viagem <span>→</span></a>
         </div>
-        <div class="progress">${memories.slice(0,12).map(()=>'<span></span>').join('')}</div>
+        <div class="progress">${memories.map(()=>'<span></span>').join('')}</div>
       </section>`;
   }
 
@@ -72,18 +72,21 @@
 
   function renderEnvelopeGuidance(m) {
     const photoHint = m.photoHint || "Ainda falta escrever a dica das fotografias deste envelope.";
-    const nextClue = m.nextClue || "Ainda falta escrever a pista para o próximo envelope.";
+    const nextClue = m.nextClue || "";
     const nextEnvelope = m.nextEnvelope || "O próximo envelope";
     return `
       <div class="question-box guidance-box">
         <label>✧ Uma dica sobre estas fotografias</label>
         <p>${esc(photoHint)}</p>
       </div>
-      <div class="question-box guidance-box">
+      ${nextClue ? `<div class="question-box guidance-box">
         <label>♡ Para continuares a nossa história</label>
         <p>${esc(nextClue)}</p>
         <p class="small-note">A pista leva-te até: ${esc(nextEnvelope)}</p>
-      </div>`;
+      </div>` : `<div class="question-box guidance-box">
+        <label>♡ Chegaste ao fim desta viagem</label>
+        <p>Agora só falta ouvires a pergunta que o teu bombonzinho preparou para ti. ❤️</p>
+      </div>`}`;
   }
 
   function memoryPage(m) {
@@ -93,7 +96,7 @@
                  type === "video" ? renderVideo(m) :
                  type === "clue" ? renderClue(m) : renderMemory(m);
     app.innerHTML = `<section class="card center">
-      <span class="eyebrow">${esc(typeNames[type] || "Uma memória")} · ${esc(m.id)} / 37</span>
+      <span class="eyebrow">${esc(typeNames[type] || "Uma memória")} · ${esc(m.id)} / ${memories.length}</span>
       <h2>${esc(m.title)}</h2>
       ${body}
       ${renderEnvelopeGuidance(m)}
@@ -117,7 +120,7 @@
     const base = location.href.split("?")[0];
     app.innerHTML = `<section class="card admin">
       <span class="eyebrow">ÁREA DE PREPARAÇÃO</span><h2>Gerar os QR Codes</h2>
-      <p>Esta página cria um código para o início, 37 códigos para os envelopes e um código para a surpresa final. Publica primeiro o site e depois imprime os códigos.</p>
+      <p>Esta página cria um código para o início e 10 códigos, um para cada conjunto de fotografias. Publica primeiro o site e depois imprime os códigos.</p>
       <div class="admin-tools">
         <button class="btn" id="printBtn">Imprimir QR Codes</button>
         <a class="btn secondary" href="./">Ver página inicial</a>
@@ -131,7 +134,6 @@
       const grid = document.getElementById("qrGrid");
       const entries = [{label:"Início",url:base+"?home=1"}];
       memories.forEach(m => entries.push({label:`Envelope ${m.id} · ${typeNames[m.type]}`,url:base+`?id=${m.id}`}));
-      entries.push({label:"Surpresa final",url:base+"?final=1"});
       entries.forEach(entry => {
         const card = document.createElement("div");
         card.className = "qr-card";
