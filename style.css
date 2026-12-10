@@ -54,10 +54,6 @@ p { line-height:1.8; color:#655753; }
 .btn.secondary { background:transparent; color:var(--wine); border:1px solid #d9c3bd; }
 .btn-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:27px; }
 .hero-mark { width:68px;height:68px;border:1px solid #e6d5ca;border-radius:50%;display:grid;place-items:center;margin:0 auto 23px;color:var(--wine);font-size:28px; }
-.photo-frame { margin:25px auto; width:min(100%, 430px); padding:12px 12px 42px; background:white; box-shadow:0 10px 30px rgba(48,30,27,.13); transform:rotate(-1deg); }
-.photo-frame img { display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee4dc; }
-.photo-placeholder { width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,#eee4dc,#f8f2ed);color:#a18c83;font-family:'Playfair Display',serif;font-style:italic;text-align:center;padding:20px; }
-.caption { margin-top:12px; font:italic 16px 'Playfair Display',serif;color:#8b7770;text-align:center; }
 .note { max-width:570px; margin:20px auto 0; white-space:pre-line; }
 .question-box { margin:26px auto 0; max-width:520px; padding:22px; background:#f8f2ed; border:1px solid var(--line); border-radius:15px; }
 .question-box label { display:block; font-size:11px; color:var(--wine); font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
