@@ -116,6 +116,10 @@
 
   function admin() {
     const base = location.href.split("?")[0];
+    document.body.classList.add("admin-mode");
+    const pageStyle = document.createElement("style");
+    pageStyle.textContent = "@page { size: 60mm 50mm; margin: 0; }";
+    document.head.appendChild(pageStyle);
     app.innerHTML = `<section class="card admin">
       <span class="eyebrow">ÁREA DE PREPARAÇÃO</span><h2>Gerar os QR Codes</h2>
       <p>Esta página cria um código para o início e 10 códigos, um para cada conjunto de fotos. Publique o site primeiro e depois imprima os códigos.</p>
@@ -124,6 +128,7 @@
         <a class="btn secondary" href="./">Ver página inicial</a>
       </div>
       <div class="admin-grid" id="qrGrid"></div>
+      <p class="small-note">Impressão em etiquetas de 60 × 50 mm: cada QR Code sai em uma etiqueta. Na janela de impressão, escolha o papel de 60 × 50 mm, margens em "Nenhuma" e escala em 100%.</p>
       <p class="small-note">Os QR Codes são gerados no navegador pela biblioteca QRCode.js. É necessária conexão com a internet para carregar essa biblioteca.</p>
     </section>`;
     const script = document.createElement("script");
@@ -135,9 +140,9 @@
       entries.forEach(entry => {
         const card = document.createElement("div");
         card.className = "qr-card";
-        card.innerHTML = `<strong>${esc(entry.label)}</strong><div class="qr"></div><small>${esc(entry.url)}</small>`;
+        card.innerHTML = `<strong>${esc(entry.label)}</strong><div class="qr"></div>`;
         grid.appendChild(card);
-        new QRCode(card.querySelector(".qr"), {text:entry.url,width:145,height:145,colorDark:"#332a28",colorLight:"#fffdfa",correctLevel:QRCode.CorrectLevel.H});
+        new QRCode(card.querySelector(".qr"), {text:entry.url,width:300,height:300,colorDark:"#332a28",colorLight:"#fffdfa",correctLevel:QRCode.CorrectLevel.H});
       });
       document.getElementById("printBtn").onclick = () => window.print();
     };
